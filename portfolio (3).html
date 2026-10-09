@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Apoorva S | Software Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F2F5FA; --card:#FFFFFF; --ink:#15213B; --muted:#586177; --line:#D5DCE9;
+  --cobalt:#2848F0; --hl:#FFD84A; --hl-ink:#15213B; --grid:rgba(40,72,240,.07);
+  --display:'Bricolage Grotesque','Segoe UI',system-ui,sans-serif;
+  --body:'Instrument Sans','Segoe UI',system-ui,sans-serif;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --paper:#0F1424; --card:#171E35; --ink:#E9EDF7; --muted:#A0A9C0; --line:#2A3358;
+    --cobalt:#7C93FF; --grid:rgba(124,147,255,.07);
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0F1424; --card:#171E35; --ink:#E9EDF7; --muted:#A0A9C0; --line:#2A3358;
+  --cobalt:#7C93FF; --grid:rgba(124,147,255,.07);
+}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.65 var(--body);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:32px 32px}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--cobalt);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:56px;gap:16px}
+nav b{font:800 18px var(--display)}
+nav ul{display:flex;gap:20px;list-style:none;margin:0;padding:0;overflow-x:auto}
+nav a{text-decoration:none;font-weight:500;font-size:15px;color:var(--muted)}
+nav a:hover{color:var(--ink)}
+.hero{padding:88px 0 72px}
+.hero h1{font:800 clamp(52px,11vw,132px)/.92 var(--display);letter-spacing:-.035em;margin:0 0 28px}
+.hero h1 span{display:block}
+.hero h1 .role{font:700 clamp(20px,3.6vw,40px)/1.2 var(--display);letter-spacing:-.01em;color:var(--cobalt);margin-top:20px}
+.hero h1 .hlbg{display:inline;background:linear-gradient(transparent 58%,var(--hl) 58%,var(--hl) 92%,transparent 92%);padding:0 .05em;animation:mark 1s .3s both cubic-bezier(.2,.8,.2,1);background-size:0% 100%;background-repeat:no-repeat}
+@keyframes mark{to{background-size:100% 100%}}
+.lede{font-size:clamp(19px,2.4vw,24px);line-height:1.5;max-width:34em;margin:0 0 32px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-block;padding:12px 22px;border-radius:999px;border:2px solid var(--ink);font-weight:600;text-decoration:none;font-size:16px;transition:transform .15s,background .15s}
+.btn.fill{background:var(--ink);color:var(--paper)}
+.btn:hover{transform:translateY(-2px)}
+.facts{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:40px;color:var(--muted);font-size:15px}
+.facts b{color:var(--ink)}
+section{padding:72px 0;border-top:1px solid var(--line)}
+h2{font:800 clamp(32px,5vw,48px)/1.05 var(--display);letter-spacing:-.02em;margin:0 0 32px}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.about p{margin:0 0 16px;max-width:36em}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.tab{font:600 15px var(--body);padding:10px 18px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.tab[aria-selected="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.panel{background:var(--card);border:1.5px solid var(--ink);border-radius:18px;padding:32px;box-shadow:8px 8px 0 var(--cobalt)}
+.panel[hidden]{display:none}
+.panel h3{font:700 26px/1.15 var(--display);margin:0 0 10px}
+.panel p{margin:0 0 28px;max-width:46em;color:var(--muted)}
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin:0 0 24px;padding:0;list-style:none}
+.flow li{position:relative;padding:14px 16px;border:1.5px dashed var(--cobalt);margin-left:-1.5px;font-weight:600;font-size:15px;line-height:1.35}
+.flow li small{display:block;font-weight:400;color:var(--muted);font-size:13px;margin-top:4px}
+.flow li:first-child{border-radius:12px 0 0 12px;margin-left:0}
+.flow li:last-child{border-radius:0 12px 12px 0}
+.flow li:not(:last-child)::after{content:"";position:absolute;right:-7px;top:50%;width:12px;height:12px;background:var(--card);border:1.5px solid var(--cobalt);border-left:0;border-bottom:0;transform:translateY(-50%) rotate(45deg);z-index:1}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:0;list-style:none}
+.chips li{padding:5px 12px;border-radius:999px;background:var(--paper);border:1px solid var(--line);font-size:14px;font-weight:500}
+.skills{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.skill{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px}
+.skill h3{font:700 19px var(--display);margin:0 0 14px}
+.edu{display:grid;gap:0}
+.row{display:grid;grid-template-columns:140px 1fr auto;gap:20px;padding:20px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.row:first-child{padding-top:0}
+.row time{color:var(--muted);font-size:15px}
+.row h3{font:700 20px/1.25 var(--display);margin:0}
+.row p{margin:2px 0 0;color:var(--muted);font-size:15px}
+.score{font:800 22px var(--display);color:var(--cobalt)}
+.wins{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.win{border-left:5px solid var(--hl);padding:4px 0 4px 20px}
+.win h3{font:700 19px/1.25 var(--display);margin:0 0 6px}
+.win p{margin:0;color:var(--muted);font-size:15.5px}
+.contact{text-align:left}
+.contact a.big{font:800 clamp(26px,5.5vw,56px)/1.1 var(--display);letter-spacing:-.02em;word-break:break-all;text-decoration-thickness:4px;text-decoration-color:var(--hl);text-underline-offset:6px}
+.contact .btns{margin-top:32px}
+footer{padding:32px 0 48px;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+@media (max-width:760px){
+  .about,.skills,.wins{grid-template-columns:1fr}
+  .flow{grid-template-columns:1fr}
+  .flow li,.flow li:first-child,.flow li:last-child{border-radius:0;margin:-1.5px 0 0}
+  .flow li:first-child{border-radius:12px 12px 0 0;margin:0}
+  .flow li:last-child{border-radius:0 0 12px 12px}
+  .flow li:not(:last-child)::after{right:auto;left:50%;top:auto;bottom:-7px;transform:translateX(-50%) rotate(135deg)}
+  .row{grid-template-columns:1fr;gap:4px}
+  .panel{padding:22px;box-shadow:5px 5px 0 var(--cobalt)}
+  .hero{padding-top:56px}
+  nav ul li:nth-child(n+5){display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .hero h1 .hlbg{animation:none;background-size:100% 100%}
+  .btn{transition:none}
+}
+</style>
+</head>
+<body>
+<nav aria-label="Main"><div class="wrap">
+  <b>Apoorva S</b>
+  <ul>
+    <li><a href="#about">About</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#wins">Achievements</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <h1><span>Apoorva S</span><span class="role">Software Engineer | AI &amp; Machine Learning</span></h1>
+  <p class="lede">Computer Science student who turns machine learning, computer vision, and web technology into working products, from resume analysers to waste sorters to crop doctors.</p>
+  <div class="btns">
+    <a class="btn fill" href="#projects">See my projects</a>
+    <a class="btn" href="mailto:apoorvaa640@gmail.com">Email me</a>
+    <a class="btn" href="https://github.com/appu-shoo" target="_blank" rel="noopener">GitHub</a>
+    <a class="btn" href="https://linkedin.com/in/apoorva-s-a2208a357" target="_blank" rel="noopener">LinkedIn</a>
+  </div>
+  <div class="facts">
+    <span><b>B.E. Computer Science</b>, SJB Institute of Technology</span>
+    <span><b>CGPA 9.53</b></span>
+    <span><b>Smart India Hackathon</b> national finalist</span>
+  </div>
+</div></header>
+
+<section id="about"><div class="wrap">
+  <h2>About me</h2>
+  <div class="about">
+    <div>
+      <p>I'm a third-year engineering student from Chitradurga, Karnataka, with a solid base in Python, Java, data structures, databases, and the web.</p>
+      <p>I like problems where software meets the real world: hardware sensors, farm data, hiring. I enter hackathons to test ideas fast and learn from people building next to me.</p>
+    </div>
+    <div>
+      <p>I'm looking for an entry-level software engineering role where I can write efficient, scalable code, learn emerging technologies, and contribute to projects that matter.</p>
+      <ul class="chips"><li>Python</li><li>Java</li><li>Machine Learning</li><li>Computer Vision</li><li>REST APIs</li><li>DSA</li></ul>
+    </div>
+  </div>
+</div></section>
+
+<section id="projects"><div class="wrap">
+  <h2>Projects</h2>
+  <div class="tabs" role="tablist" aria-label="Projects">
+    <button class="tab" role="tab" id="t0" aria-controls="p0" aria-selected="true">AI Career Mentor</button>
+    <button class="tab" role="tab" id="t1" aria-controls="p1" aria-selected="false">Waste-to-Eco-Product</button>
+    <button class="tab" role="tab" id="t2" aria-controls="p2" aria-selected="false">Crop Yield &amp; Disease</button>
+  </div>
+
+  <div class="panel" role="tabpanel" id="p0" aria-labelledby="t0">
+    <h3>AI Career Mentor &amp; Resume Analysis Platform</h3>
+    <p>A career guidance platform that reads a resume, evaluates it with NLP, and benchmarks the candidate against current industry job requirements.</p>
+    <ol class="flow">
+      <li>Upload<small>Resume file</small></li>
+      <li>Parse<small>Automated resume parsing</small></li>
+      <li>Evaluate<small>NLP and text validation</small></li>
+      <li>Guide<small>Fit against job requirements</small></li>
+    </ol>
+    <ul class="chips"><li>NLP</li><li>Resume parsing</li><li>Python</li></ul>
+  </div>
+
+  <div class="panel" role="tabpanel" id="p1" aria-labelledby="t1" hidden>
+    <h3>AI + IoT Powered Waste-to-Eco-Product Converter</h3>
+    <p>An AI and IoT system that identifies, segregates, and converts household waste into eco-products on an automated conveyor belt.</p>
+    <ol class="flow">
+      <li>Sense<small>Hardware sensors</small></li>
+      <li>Classify<small>Machine learning pipeline</small></li>
+      <li>Segregate<small>Automated conveyor belt</small></li>
+      <li>Convert<small>Waste to eco-product</small></li>
+    </ol>
+    <ul class="chips"><li>Machine Learning</li><li>IoT</li><li>Sensors</li></ul>
+  </div>
+
+  <div class="panel" role="tabpanel" id="p2" aria-labelledby="t2" hidden>
+    <h3>Crop Yield Prediction &amp; Disease Detection System</h3>
+    <p>Deep neural networks and computer vision that analyse agricultural data to diagnose crop disease in real time and predict yield.</p>
+    <ol class="flow">
+      <li>Collect<small>Multidimensional farm data</small></li>
+      <li>Analyse<small>Deep neural networks</small></li>
+      <li>Detect<small>Computer vision for disease</small></li>
+      <li>Predict<small>Accurate yield estimates</small></li>
+    </ol>
+    <ul class="chips"><li>Deep Learning</li><li>Computer Vision</li><li>Data Analysis</li></ul>
+  </div>
+</div></section>
+
+<section id="skills"><div class="wrap">
+  <h2>Skills</h2>
+  <div class="skills">
+    <div class="skill"><h3>Languages</h3><ul class="chips"><li>Python</li><li>Java</li><li>C</li><li>SQL</li><li>JavaScript</li></ul></div>
+    <div class="skill"><h3>Computer science core</h3><ul class="chips"><li>Data Structures &amp; Algorithms</li><li>DBMS</li><li>OOP</li><li>Computer Networks</li></ul></div>
+    <div class="skill"><h3>Backend and web</h3><ul class="chips"><li>REST APIs</li><li>Relational DBs</li><li>NoSQL</li><li>HTML</li><li>CSS</li><li>Web frameworks</li></ul></div>
+    <div class="skill"><h3>Tools and emerging tech</h3><ul class="chips"><li>Git</li><li>GitHub</li><li>VS Code</li><li>Tableau</li><li>Machine Learning</li><li>Computer Vision</li></ul></div>
+  </div>
+</div></section>
+
+<section id="wins"><div class="wrap">
+  <h2>Achievements</h2>
+  <div class="wins">
+    <div class="win"><h3>Smart India Hackathon finalist</h3><p>Reached the finals of a national innovation hackathon.</p></div>
+    <div class="win"><h3>2nd place, Campus2Corporate Challenge</h3><p>Placed second in an end-to-end interview process.</p></div>
+    <div class="win"><h3>Hackathons</h3><p>404: Limits Not Found (24-hour, BMSCE ACM), Cognizant Technoverse, and REFRACTOR (SJBIT).</p></div>
+    <div class="win"><h3>Certifications</h3><p>Enterprise Design Thinking Practitioner (IBM Skills Build) and Robotic Process Automation (UiPath Academy).</p></div>
+    <div class="win"><h3>Workshops and challenges</h3><p>Hands-on Data Visualization workshop (SJBIT) and AI Quest Challenge 2026 (TechZen Innovation).</p></div>
+  </div>
+</div></section>
+
+<section id="education"><div class="wrap">
+  <h2>Education</h2>
+  <div class="edu">
+    <div class="row"><time>2024 – 2027</time><div><h3>B.E. in Computer Science &amp; Engineering</h3><p>SJB Institute of Technology, Bangalore</p></div><span class="score">9.53 CGPA</span></div>
+    <div class="row"><time>2021 – 2023</time><div><h3>Pre-University Course (PUC)</h3><p>Vidyavaridhi Independent PU College, Huliyar</p></div><span class="score">94.83%</span></div>
+    <div class="row"><time>2020 – 2021</time><div><h3>SSLC</h3><p>Shanthinikethan Central School</p></div><span class="score">85.2%</span></div>
+  </div>
+</div></section>
+
+<section id="contact"><div class="wrap contact">
+  <h2>Let's work together</h2>
+  <a class="big" href="mailto:apoorvaa640@gmail.com">apoorvaa640@gmail.com</a>
+  <div class="btns">
+    <a class="btn fill" href="mailto:apoorvaa640@gmail.com">Send an email</a>
+    <a class="btn" href="https://linkedin.com/in/apoorva-s-a2208a357" target="_blank" rel="noopener">LinkedIn</a>
+    <a class="btn" href="https://github.com/appu-shoo" target="_blank" rel="noopener">GitHub</a>
+  </div>
+</div></section>
+
+<footer><div class="wrap">© 2026 Apoorva S. Chitradurga, Karnataka, India.</div></footer>
+
+<script>
+(function(){
+  var tabs=[].slice.call(document.querySelectorAll('.tab'));
+  function show(i){
+    tabs.forEach(function(t,j){
+      t.setAttribute('aria-selected',j===i);
+      t.tabIndex=j===i?0:-1;
+      document.getElementById('p'+j).hidden=j!==i;
+    });
+  }
+  tabs.forEach(function(t,i){
+    t.addEventListener('click',function(){show(i)});
+    t.addEventListener('keydown',function(e){
+      var n=e.key==='ArrowRight'?(i+1)%3:e.key==='ArrowLeft'?(i+2)%3:-1;
+      if(n>-1){show(n);tabs[n].focus();}
+    });
+  });
+  show(0);
+})();
+</script>
+</body>
+</html>
